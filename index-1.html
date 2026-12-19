@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Air Purification System - a student project about monitoring and improving indoor air quality.">
+  <title>Smart Air Purification</title>
+  <style>
+    :root { --navy:#071a38; --blue:#087cf0; --cyan:#19c7f5; --ink:#102448; --muted:#53647d; --pale:#edf6ff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#f5f9ff; line-height:1.6; }
+    header { position:sticky; top:0; z-index:10; background:rgba(5,20,45,.97); color:white; box-shadow:0 5px 20px #00132b33; }
+    .nav { max-width:1160px; margin:auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-size:1.25rem; font-weight:800; letter-spacing:.2px; }
+    .brand span { color:#28bafa; }
+    nav { display:flex; flex-wrap:wrap; gap:20px; }
+    nav a { color:white; text-decoration:none; font-weight:600; font-size:.95rem; }
+    nav a:hover { color:#5bd7ff; }
+    .hero { min-height:540px; display:grid; place-items:center; color:white; padding:70px 22px; background:linear-gradient(110deg,#061a39ed,#063d73c9), radial-gradient(circle at 80% 30%,#19bfff 0,transparent 30%); }
+    .hero-inner { width:min(1160px,100%); display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:40px; }
+    .eyebrow { color:#70dcff; text-transform:uppercase; letter-spacing:2px; font-weight:700; font-size:.8rem; }
+    h1 { font-size:clamp(2.7rem,6vw,5rem); line-height:1.04; margin:14px 0 18px; }
+    h1 span { color:#27b8ff; }
+    .hero p { max-width:570px; color:#e1efff; font-size:1.12rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:28px; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:30px; text-decoration:none; font-weight:700; background:var(--blue); color:white; border:1px solid var(--blue); }
+    .btn.secondary { background:transparent; border-color:#d8edff; }
+    .btn:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .purifier { width:min(340px,100%); aspect-ratio:1/1; margin:auto; border-radius:42px; background:linear-gradient(145deg,#f9fdff,#a9c8e8); box-shadow:0 25px 60px #00152d88,inset 0 0 20px white; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; color:#15365e; border:5px solid #d9edff; }
+    .display { background:#071426; color:#55e5ff; border-radius:13px; padding:12px 25px; font-size:1.25rem; font-weight:800; box-shadow:0 0 20px #19c7f588; margin-bottom:23px; }
+    .display small { display:block; color:#d8f5ff; font-size:.65rem; text-align:center; letter-spacing:1px; }
+    .grill { width:68%; height:105px; border-radius:12px; background:radial-gradient(circle,#45627e 1.5px,transparent 2px); background-size:12px 12px; border:2px solid #9ab8d7; }
+    .leaf { font-size:3rem; color:#159d71; margin:8px; }
+    .tagline { font-weight:800; color:#214b76; }
+    .features-strip { background:white; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; padding:25px max(20px,calc((100% - 1160px)/2)); box-shadow:0 8px 25px #12345b12; }
+    .strip-item { text-align:center; padding:8px; font-weight:700; color:#19375f; }
+    .strip-item b { display:block; font-size:1.6rem; color:var(--blue); }
+    section { scroll-margin-top:85px; }
+    .section { max-width:1160px; margin:0 auto; padding:75px 22px; }
+    .section-title { text-align:center; font-size:2.2rem; margin-bottom:12px; }
+    .section-sub { text-align:center; color:var(--muted); max-width:700px; margin:0 auto 35px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
+    .panel { background:white; padding:28px; border-radius:20px; box-shadow:0 12px 35px #12345b12; border:1px solid #e0ebf8; }
+    .panel h3 { font-size:1.35rem; margin-bottom:12px; color:#0b3970; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .feature { background:white; border:1px solid #dfebf8; border-radius:18px; padding:24px; box-shadow:0 10px 25px #12345b0b; }
+    .feature .symbol { font-size:2rem; }
+    .feature h3 { margin:10px 0 6px; color:#0b3970; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:step; }
+    .step { background:#eaf5ff; border-radius:18px; padding:24px; }
+    .step:before { counter-increment:step; content:counter(step); display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--blue); color:white; font-weight:800; margin-bottom:12px; }
+    .contact { text-align:center; background:linear-gradient(120deg,#071a38,#07508a); color:white; border-radius:24px; padding:45px 25px; }
+    .contact p { color:#d8eaff; margin:10px 0 22px; }
+    footer { background:#04132b; color:#d6e5f8; text-align:center; padding:22px; }
+    @media(max-width:760px) {
+      .nav { flex-direction:column; }
+      nav { justify-content:center; gap:12px; }
+      .hero-inner,.about-grid { grid-template-columns:1fr; text-align:center; }
+      .hero p { margin:auto; }
+      .actions { justify-content:center; }
+      .purifier { max-width:270px; }
+      .features-strip { grid-template-columns:repeat(2,1fr); }
+      .feature-grid,.steps { grid-template-columns:1fr; }
+      .section { padding:55px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">🍃 Smart Air <span>Purification</span></div>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Breathe better • Live healthier</div>
+          <h1>Smart Air <span>Purification</span></h1>
+          <p>An innovative student project concept designed to monitor indoor air quality and explain how smart filtration can help create a cleaner indoor environment.</p>
+          <div class="actions"><a class="btn" href="#about">Explore Project</a><a class="btn secondary" href="#how">How It Works</a></div>
+        </div>
+        <div class="purifier" aria-label="Illustration of an air purifier">
+          <div class="display"><small>AIR QUALITY • DEMO</small>PM2.5&nbsp; 012</div>
+          <div class="leaf">🍃</div><div class="grill"></div><div class="tagline">CLEAN AIR • BETTER LIFE</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="features-strip">
+      <div class="strip-item"><b>〰</b>Air Monitoring</div>
+      <div class="strip-item"><b>◈</b>Filtration Concept</div>
+      <div class="strip-item"><b>✓</b>Health Awareness</div>
+      <div class="strip-item"><b>⌂</b>Smart Technology</div>
+      <div class="strip-item"><b>🍃</b>Eco Conscious</div>
+    </div>
+
+    <section class="section" id="about">
+      <h2 class="section-title">About Our Project</h2>
+      <p class="section-sub">Understanding indoor air quality through a simple smart-system concept.</p>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>What is Smart Air Purification?</h3>
+          <p>Smart Air Purification is a project concept that combines air-quality monitoring with an air-filtration system. A sensor can measure selected air-quality indicators, while a controller can display readings and indicate when filtration may be needed.</p>
+        </div>
+        <div class="panel">
+          <h3>Project Objective</h3>
+          <p>The objective is to spread awareness about indoor air quality and demonstrate how sensors, controllers and filters can work together in a smart system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title">Key Features</h2>
+      <p class="section-sub">Core features that can be included in the proposed system.</p>
+      <div class="feature-grid">
+        <article class="feature"><div class="symbol">📊</div><h3>Air Quality Monitoring</h3><p>Displays readings from a compatible air-quality sensor.</p></article>
+        <article class="feature"><div class="symbol">🌀</div><h3>Filtration System</h3><p>Explains how a suitable filter can capture selected airborne particles.</p></article>
+        <article class="feature"><div class="symbol">📟</div><h3>Live Display</h3><p>Shows sensor information on a screen or dashboard.</p></article>
+        <article class="feature"><div class="symbol">🔔</div><h3>Status Alerts</h3><p>Can indicate when readings cross a configured threshold.</p></article>
+        <article class="feature"><div class="symbol">⚡</div><h3>Energy Awareness</h3><p>Highlights efficient operation as a design consideration.</p></article>
+        <article class="feature"><div class="symbol">🏠</div><h3>Indoor Use</h3><p>Designed as a concept for rooms, classrooms and offices.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">A simplified overview of the proposed process.</p>
+      <div class="steps">
+        <div class="step"><h3>Sense the Air</h3><p>A compatible sensor collects air-quality readings from the surrounding environment.</p></div>
+        <div class="step"><h3>Process the Data</h3><p>A controller reads the sensor data and compares it with configured levels.</p></div>
+        <div class="step"><h3>Display & Filter</h3><p>The system displays the status and can operate a suitable filtration unit in a built prototype.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact">
+        <h2>Thank You for Visiting!</h2>
+        <p>Smart Air Purification — a student project concept for cleaner indoor air awareness.</p>
+        <a class="btn" href="mailto:your-email@example.com">Contact Project Team</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Smart Air Purification | BCA Student Project | Clean Air • Healthy Life</footer>
+</body>
+</html>
